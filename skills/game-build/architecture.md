@@ -1,6 +1,17 @@
 # Architecture
 
-Loaded by `game-build` in phases 1 (Rules) and 5 (Screens). Where a rule here comes from is in `sources.md`.
+Loaded by `game-build` in phases 0 (Settle), 1 (Rules) and 5 (Screens). Where a rule here comes from is in `sources.md`.
+
+## The pitch (phase 0)
+
+For a new game, or a new mode of one, the one-sentence pin is not enough to build on. Write four more things, short, and get them agreed or mark them as guesses:
+
+- **The loop**, in this shape: "the player does X to get Y while Z threatens; success gives A, failure costs B." If a clause is hard to fill, the game has a hole there.
+- **What a better player does differently.** If the answer is "nothing", there is no skill in it yet, and the simulator's smart bot will have nothing to be smart about.
+- **Two things the game is not.** They settle later arguments about scope.
+- **The result that would make you stop**: the simulator number or playtest finding that says this idea doesn't work.
+
+Each clause is a claim, so it gets a proof later: as the build goes on, write beside each one the test or simulator number that shows it holds. A clause with nothing beside it at phase 8 goes under "needs a human".
 
 ## The rules core (phase 1)
 
@@ -35,6 +46,20 @@ Decide once, write the decision down, and hold it with a budget test.
 - **One animation library at most.** Check its licence before adopting it: free to use is not the same as open source, and a runtime for authored animation files can cost more than the whole game.
 - **The Web Animations API costs nothing** and runs transform and opacity off the main thread. `finish()` is skip and `playbackRate` is fast-forward, which is most of what skip and fast-forward need (`motion-and-feel.md`).
 - **Set a first-load budget and hold it with a test.** The first load carries only the game. Every other page or large piece is lazy-loaded behind a placeholder.
+
+## Saved data (phase 5)
+
+Decide this before the first release, because after it every mistake is in a player's browser.
+
+- **Every save carries a version number**, from the first one written.
+- **A migration is a pure function** from one version to the next. Each step has its own test, and an old save reaches the present by running the steps in a row.
+- **A save newer than the code is refused**, not half-read: an old tab must not damage what a newer build wrote.
+- **Two tests hold the round trip.** One saves, reloads in the middle of a game and compares the state with what it was. The other loads a damaged save and expects a clean start, not a crash.
+- **Once players have saves, a change to the shape of the state ships with its migration**, in the same PR.
+
+## Words and numbers (phase 5)
+
+Every string a player reads comes from data, not from a component, and every number and date is formatted through `Intl`. A second language then stays a data change, and a decimal comma never turns one number into another.
 
 ## Screens (phase 5)
 

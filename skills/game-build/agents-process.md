@@ -7,7 +7,9 @@ Loaded by `game-build` in phases 7 (Devices) and 8 (Review), and whenever more t
 A pull request merges only when both are true:
 
 1. Its **independent review** has reported, and every call the review marks unsound is fixed or answered by the owner. Independent means a reviewer with fresh context, not the author: hand the branch to `decision-checker`.
-2. The **device run is clean on the PR's final commit**, when the PR touches anything a player sees.
+2. The **device run is clean on the PR's final commit**, when the PR touches anything a player sees, and a **receipt** says so.
+
+**The receipt binds the run to the code.** When the device suite finishes it writes a small file: the hash of the source tree a player's build is made from, each viewport's result, how many screenshots it took, and when. Name the file after the hash. Change one source file and the hash changes, so the old receipt no longer matches and the run reads as *not run*. A missing receipt reads the same way. A run with any failure writes the failures, never a pass. A check that compares the receipt with the tree can then run anywhere, including CI, without the browsers. Be plain about its limit: it stops a stale or forgotten run, not a forged file. Running the suite itself in CI is the stronger fix.
 
 You never merge. You open the PR, say which of the two is done, and stop. The owner can waive either gate for one PR by saying so; the PR body then records the waiver in their words.
 
@@ -21,6 +23,50 @@ Why so strict: in the worked example, five pull requests merged before their rev
 - **A flaky device run is not clean.** Repeat it on a quiet machine, or fix the flaky check first. Don't wave it through because "it's unrelated".
 - **A real phone and a real player are outside your reach.** Say so every time: "not yet played by a person on a real device". For a children's game, that person is a child of the target age.
 - Aim to run the device suite in CI on a quiet machine. Until it does, it stays a local gate and the PR says who ran it and when.
+- **The script plays like a player.** It sends only what a player can send (taps, keys, a reload) and never calls a debug hook or sets state to reach a screen. A state reached by a hook is a state no player may ever reach.
+- **Headless traps.** Give the page focus and a visible state, or a hidden headless tab pauses the game's clock and the run times out for no real reason. Don't wait for the network to go idle: a game that polls or holds a socket never does. Wait for the thing on screen.
+- **No capture is a fail.** A suite that could not take its screenshots has not shown anything.
+
+## First-player playtest (phase 7)
+
+Before a person plays, let something play that knows nothing. Start a fresh agent and give it the running build's address and no more: no source, no spec, no design, no earlier report. Ask it to:
+
+1. Play one whole game at a player's speed, with taps and keys only.
+2. Reload the page once in the middle of the game, and carry on.
+3. Write down, screen by screen, what it thought the screen wanted it to do, and where it guessed.
+
+Grade what it reports: **P0** it could not finish a game; **P1** it finished but lost progress or met a broken state; **P2** it was confused about a rule or a control; **P3** wording. Every finding is a lead until you reproduce it yourself; then it is a bug with a seed or a set of steps. A blind agent is a stand-in for a first-time reader, not for a person: it does not feel, tire or get bored, so it never replaces the player in the gate.
+
+## Release pass (phase 8)
+
+Five lines, read out before the hand-over:
+
+1. A production build, from a clean checkout, loads and plays one game.
+2. An old save from the last release loads in this build (see `architecture.md`, Saved data).
+3. No debug hook, test flag or key is in the production bundle; a test holds it.
+4. The first-load budget still holds on the built files.
+5. The handback says what changed for players, in one sentence they would understand.
+
+## Where each gate's evidence lives
+
+So that a later session, or Next mode, can tell passed from never done:
+
+| Gate | Evidence |
+|---|---|
+| 0 Settle | The sentence and the pitch in the spec file or the PR body; a rules plan as a spec file |
+| 1 Rules, 2 Balance | The test or command name, in the handback; simulator numbers with their command |
+| 3 Plan | The spec file |
+| 4 Look | The options shown and the pick, in the spec or design record |
+| 5 Screens | The budget test's name; keyboard play as a named test, or else a "Needs a human" line |
+| 6 Motion and sound | A named test, or else a "Needs a human" line |
+| 7 Devices | The receipt file for this code, and the first-player playtest report |
+| 8 Review | The review's ledger, linked from the PR body; the handback closing the PR body |
+
+A gate the owner let through with a known problem is written `passed with accepted risk: <the owner's words>`, never plain `passed`.
+
+## The progress file
+
+On a build longer than one session, keep one short file: the current phase, each gate passed with its evidence, open questions, and the next step. Update it at every gate. Re-read it first after a context compaction or in a new session; it is the build's memory, and the handback is written from it.
 
 ## Parallel work
 
