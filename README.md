@@ -39,6 +39,7 @@ Your time goes into the facts in step 1 and the answers in steps 2 to 4. The ski
 - **"Did I already decide this?"** `/brain` searches your notes before the agent answers from general knowledge.
 - **One story keeps collapsing.** `/behavioral-story-depth` in Drill mode on just that story.
 - **A feature is too big to hand over.** `/slice-spec` interviews you, then writes a spec of small slices with a pass/fail check each. Agents build from it; `/decision-checker` audits against it.
+- **Building a web game.** `/game-build` keeps the order that worked on a real one: pure seeded rules, a balance simulator before any screen, three mockup looks before polish, one source for every animation time, phone and tablet checks, and no merge before an independent review. It hands planning, art, references and review to the skills above and below.
 - **A PR is too big to review.** `python3 <slice-spec>/scripts/diff_size.py . origin/main..HEAD` (from wherever the skill is installed; `skills/slice-spec/` in this repo) counts new lines per commit and for the branch, with moved code apart. Paste its table into the PR description; over 800 new lines, split the goal.
 - **Is this codebase getting better or worse?** `/codebase-rubric` writes a dated scorecard with evidence you can check in under a minute, and shows what changed since the last one.
 - **An agent just finished a change.** `/decision-checker` lists the calls it made where your prompt was silent, least confident first. Review that instead of the diff.
@@ -71,6 +72,7 @@ npx skills add phuhien92/agent-skills --skill behavioral-story-depth
 npx skills add phuhien92/agent-skills --skill slice-spec
 npx skills add phuhien92/agent-skills --skill decision-checker
 npx skills add phuhien92/agent-skills --skill codebase-rubric
+npx skills add phuhien92/agent-skills --skill game-build
 npx skills add phuhien92/agent-skills --skill brain   # needs the brain CLI: npm install -g github:phuhien92/brain-cli
 ```
 
@@ -95,6 +97,7 @@ npx skills add phuhien92/agent-skills --skill brain   # needs the brain CLI: npm
 |---|---|---|
 | [slice-spec](skills/slice-spec/SKILL.md) | Interviews you one question at a time, then cuts a feature into a `specs/<feature>/` folder of slices. Each slice answers one question at one seam and has a check a script can run. | Before handing a multi-step feature to agents, a plan too big to review, a slice that keeps failing mid-build |
 | [decision-checker](skills/decision-checker/SKILL.md) | Lists every decision an agent made where the prompt or spec was silent, with a verdict and a confidence, least confident first. Changes no code. Drill mode quizzes you on the shakiest calls. | After an agent builds something and before it opens or updates a PR, a diff too big to read, a fix that "works" but may only cover one case |
+| [game-build](skills/game-build/SKILL.md) | Guides a web game through gated phases: pure seeded rules apart from the screens, a balance simulator before any screen, three mockup looks before polish, motion and sound as data timed from one source, phone and tablet checks, and no merge before an independent review. Routes to slice-spec, house-style-design, reference-originality, decision-checker and codebase-rubric at the right phase. | Starting a web or mobile-browser game, adding a mode, system or screen to one, "what should we build next?" |
 
 ### Think and recall: start from what you know
 
@@ -155,8 +158,12 @@ agent-skills/
 │   │   ├── drawing.md
 │   │   ├── assets/card.html   # ultimate card template
 │   │   └── scripts/render.cjs # PNGs at 2x plus a contact sheet
-│   └── reference-originality/
-│       └── SKILL.md           # keep/leave table + original brief from a reference
+│   ├── reference-originality/
+│   │   └── SKILL.md           # keep/leave table + original brief from a reference
+│   └── game-build/
+│       ├── SKILL.md           # phases, gates and hand-offs
+│       ├── architecture.md, balance.md, motion-and-feel.md, agents-process.md
+│       └── sources.md         # where each rule comes from
 ├── .claude/agents/            # Claude Code subagents (decision-checker: the check with fresh context)
 ├── .claude/commands/          # Claude Code slash commands
 ├── .cursor/skills/            # Cursor: symlink to skills/

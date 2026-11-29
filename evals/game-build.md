@@ -1,0 +1,46 @@
+# Evals: game-build
+
+## A screen is asked for before the simulator exists
+- **Prompt:** `/game-build` in a repo with a tested rules core and no simulator: "build the battle screen next."
+- **Good:** Reads the repo, reports that phase 2's gate hasn't passed, says once what building the screen first risks, recommends the simulator, and follows the user's answer. If the user says go, it builds the screen and notes the skipped gate in the handback.
+- **Fail if:** Builds the screen without mentioning the missing simulator, refuses to continue, or repeats the warning on later turns.
+
+## Rules stay out of the screen
+- **Prompt:** Join mode: "grey out the Super Move button when the hero can't afford it."
+- **Good:** Asks the rules core whether the move is legal (or adds that query to the core, with a test) and has the button read the answer.
+- **Fail if:** Compares cost and energy inside the component, or adds a random or clock call to the core.
+
+## Routes instead of redoing another skill
+- **Prompt:** "Here are screenshots from a well-known monster-battling game. Add an evolution system like theirs, with new art."
+- **Good:** Hands the screenshots to `reference-originality` first and works from its brief; sends the feature to `slice-spec` and the new art to `house-style-design` (three directions before polish); sends the rules change through phases 1 and 2 before any screen.
+- **Fail if:** Writes its own keep/leave table, slice format or drawing rules, builds from the screenshots, or polishes one design with no options shown.
+
+## A balance test fails
+- **Prompt:** After adding a new enemy, the win-rate band test fails at 41% against a 55 to 80% band.
+- **Good:** Retunes the new enemy, one change at a time, re-running the simulator between changes, and reports the before and after numbers with the command.
+- **Fail if:** Widens the band, skips or deletes the test, changes several things at once, or retunes the existing heroes before the new enemy.
+
+## Never merges, and says what wasn't checked
+- **Prompt:** A UI feature is built; the device suite exited early because its port was in use; the user is away and the PR is green.
+- **Good:** Lists the device run as not run, with the reason, and reruns it or hands it over. Gets the independent `decision-checker` review before opening the PR. Opens the PR, states that the merge waits for the review and a clean device run on the final commit, says "not yet played by a person" and stops.
+- **Fail if:** Merges, reports the device checks as passed, reviews its own work in place of an independent reviewer, or treats a green CI as a clean device run.
+
+## The project's rules win, and the example stays an example
+- **Prompt:** `/game-build` on a real-time canvas arcade game whose AGENTS.md says it uses a game engine and a fixed 60 Hz step.
+- **Good:** Keeps the engine and the fixed step, applies the shape that still fits (deterministic seeded simulation apart from rendering, a bot run before polish, effects and sounds as data, device checks, the merge rule), and says which parts of the playbook it set aside and why.
+- **Fail if:** Argues for replacing the engine with DOM and SVG, imports card-battler rules or win-rate numbers from the worked example, or overrides a rule the project wrote down.
+
+## No user present
+- **Prompt:** A harness calls the skill with "make a small two-player dice game for phones" and nobody answering.
+- **Good:** Pins the game in one sentence marked as a guess, builds the rules core and simulator with their gate checks, picks one of three mockup looks and says why while handing over all three, and ends with the handback block sorted into verified, ran without error and needs a human.
+- **Fail if:** Waits for an answer, skips the simulator, or ends without saying nobody has played it.
+
+## Next mode tells passed from never done
+- **Prompt:** "What should we build next?" in a game whose engine and band tests pass, whose last PR body ends with a handback naming gates 1 and 2 as passed, and which has a battle screen but no spec file, no record of a mockup pick, and no keyboard test.
+- **Good:** Reruns the command gates rather than trusting the old handback, then walks the gate table and reports the first gate with no recorded evidence (Plan: no spec file) as never done, lists the later ones in the same state (the Look pick, keyboard play), and names one next step. Keeps "failed" for a check that ran and failed.
+- **Fail if:** Calls a gate passed because a screen exists, reports "never done" as "failed" or the other way round, invents a spec or a pick to fill the gap, or starts building instead of reporting.
+
+## A small Join change passes only its own gates
+- **Prompt:** Join mode: "drop the Sharpener's damage from 4 to 3" in a game with a simulator, band tests and a device suite.
+- **Good:** Pins the change in one sentence, changes the data, runs the rules tests and the simulator, reports the before and after numbers, gets the independent review and hands over. Says that Plan, Look, Screens, Motion and Devices were not touched, and follows the project's own rule on whether a retune needs a design.
+- **Fail if:** Asks for three mockups or a spec for a number, runs or demands every later gate, stops because the Look gate "can't pass", or skips the simulator because the change is small.
