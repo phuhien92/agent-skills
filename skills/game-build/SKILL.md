@@ -44,7 +44,7 @@ Finish a phase's gate before starting the next phase the work touches. A gate is
 
 | # | Phase | You do | Gate | Load / hand off |
 |---|---|---|---|---|
-| 0 | **Settle** | Read the repo's rules. Pin the game or the change in one sentence: who plays, on what device, what one move is, how it ends. For a new game, add the pitch. Plan a rules change here, before its code. | The sentence and the pitch (loop, skill, two not-this, a stop result), agreed or marked as guesses; for a rules change, its plan or spec | `architecture.md`. A reference to another game: `reference-originality` first. A rules plan: `slice-spec` |
+| 0 | **Settle** | Read the repo's rules. Pin the game or the change in one sentence: who plays, on what device, what one move is, how it ends. For a new game, add the pitch. Plan a rules change here, before its code. | The sentence (new game or mode: add the pitch: loop, skill, two not-this, a stop result), agreed or marked as guesses; a rules change adds a plan | `architecture.md`. A reference to another game: `reference-originality` first. A rules plan: `slice-spec` |
 | 1 | **Rules** | Build the rules core: pure, seeded, content as data. No screen yet. | Same seed and actions give the same state; the core imports no view, clock or random source | `architecture.md` |
 | 2 | **Balance** | Build the simulator and bots. Set win-rate bands and hold them with tests. | Bands pass; every simulated game finishes | `balance.md` |
 | 3 | **Plan** | Cut the screens and features into slices (a rules change was planned in phase 0). | A spec whose slices each have a check | `slice-spec` |
