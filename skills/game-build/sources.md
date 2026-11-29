@@ -39,6 +39,22 @@ Engine sizes quoted in `architecture.md` (gzip: Phaser 352 KB, PixiJS 255 KB, Ex
 | [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | A survey of what other game skills cover |
 | op7418/guizang-game-skill (named by the research; no link kept) | The verified / ran without error / needs a human sort, already adopted pack-wide. AGPL-3.0; no text copied |
 
+## A second research pass: other game-building skill packs
+
+Read on 2026-11-29 for ideas only. No text was copied from any of them; every sentence in these files is this pack's own. Licences are as the research reported them and were not re-checked here: check one yourself before taking more than an idea.
+
+| Source | Licence | Used for |
+|---|---|---|
+| [playtest-bot](https://github.com/Sparkah/playtest-bot) | MIT | A device run bound to the code it ran on (the receipt); pacing numbers from bot runs; a play script that sends only what a player can; headless traps (page focus, not waiting for network idle); no capture is a fail |
+| [Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) | MIT | Evidence tied to a build before a gate passes; a fuller pitch before any code |
+| [novel-to-game](https://github.com/zenstory-ai/novel-to-game) | MIT | The blind first-player playtest by a fresh agent, and grading what it finds |
+| [playtest-lab](https://github.com/miandbits/playtest-lab) | MIT | Invariants checked after every simulated action, with a replayable trace; idle and random bots as a floor; testing whether one strategy dominates |
+| [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | Apache-2.0 | Its card-game skill for state invariants; its save-systems skill for versioned saves and migrations |
+| [godogen](https://github.com/htdt/godogen) | MIT | Save round-trip tests; headless capture traps |
+| [threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills) | MIT | The loop written as one sentence with its threat and its stakes; progression measures |
+
+Which source backs which rule is, again, this skill's reading. The P0 to P3 grades, the five-line release pass, the progress file and "passed with accepted risk" are this pack's own shapes for those ideas: house rules, not findings. None of the eight additions has been used on a real game yet, the receipt included.
+
 ## The worked example
 
 Doodle Defenders (the owner's co-op card battler): its agent rules file for how invariants are written, and its 30-day retrospective (358 commits, 66 merged PRs) for what worked and what didn't. From that retrospective:
