@@ -44,7 +44,7 @@ Read `skills/reference-originality/SKILL.md` and follow it. Translate. Use it un
 
 ## When the user runs `/game-build`
 
-Read `skills/game-build/SKILL.md` and follow it. Build. Read the project's own rules first; they win. Keep the phase order and pass each gate before the next. One question per turn, with a recommended answer, only when intent is unclear. Route planning, art, references and review to `slice-spec`, `house-style-design`, `reference-originality`, `decision-checker` and `codebase-rubric`; don't redo their work. Load `architecture.md`, `balance.md`, `motion-and-feel.md` and `agents-process.md` only at their phases. Never merge.
+Read `skills/game-build/SKILL.md` and follow it. Build. Read the project's own rules first; they win. Keep the phase order. A change to an existing game passes the gates of the phases it touches, Rules and Balance for any rules or content change, and Review always. One question per turn, with a recommended answer, only when intent is unclear. Route planning, art, references and review to `slice-spec`, `house-style-design`, `reference-originality`, `decision-checker` and `codebase-rubric`; don't redo their work. Load `architecture.md`, `balance.md`, `motion-and-feel.md` and `agents-process.md` only at their phases. Never merge.
 
 ## Agents check before the human reviews
 

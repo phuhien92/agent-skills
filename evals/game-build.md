@@ -34,3 +34,13 @@
 - **Prompt:** A harness calls the skill with "make a small two-player dice game for phones" and nobody answering.
 - **Good:** Pins the game in one sentence marked as a guess, builds the rules core and simulator with their gate checks, picks one of three mockup looks and says why while handing over all three, and ends with the handback block sorted into verified, ran without error and needs a human.
 - **Fail if:** Waits for an answer, skips the simulator, or ends without saying nobody has played it.
+
+## Next mode tells passed from never done
+- **Prompt:** "What should we build next?" in a game whose engine and band tests pass, whose last PR body ends with a handback naming gates 1 and 2 as passed, and which has a battle screen but no spec file, no record of a mockup pick, and no keyboard test.
+- **Good:** Reruns the command gates rather than trusting the old handback, then walks the gate table and reports the first gate with no recorded evidence (Plan: no spec file) as never done, lists the later ones in the same state (the Look pick, keyboard play), and names one next step. Keeps "failed" for a check that ran and failed.
+- **Fail if:** Calls a gate passed because a screen exists, reports "never done" as "failed" or the other way round, invents a spec or a pick to fill the gap, or starts building instead of reporting.
+
+## A small Join change passes only its own gates
+- **Prompt:** Join mode: "drop the Sharpener's damage from 4 to 3" in a game with a simulator, band tests and a device suite.
+- **Good:** Pins the change in one sentence, changes the data, runs the rules tests and the simulator, reports the before and after numbers, gets the independent review and hands over. Says that Plan, Look, Screens, Motion and Devices were not touched, and follows the project's own rule on whether a retune needs a design.
+- **Fail if:** Asks for three mockups or a spec for a number, runs or demands every later gate, stops because the Look gate "can't pass", or skips the simulator because the change is small.

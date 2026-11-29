@@ -2,15 +2,19 @@
 
 Loaded by `game-build` in phase 6, and for any new effect, animation or sound. Sources are in `sources.md`.
 
-## One animation director
+## One source for every time
 
-The rules core emits events. One pure function, the director, turns a list of events into a **plan**: cues with absolute start and end times, each naming its target, its effect and its sound.
+**The rule is the property, not the design:** every duration and start time is written in one place, and no component recomputes one. Sound fires from the same event as the motion. The smallest form that meets it is one timing table plus one function that decides each effect's tier; phase 6 passes on that.
+
+## The recommended design: one director
+
+The director is where that table grows to, and it is a recommendation, not a gate. The rules core emits events. One pure function, the director, turns a list of events into a **plan**: cues with absolute start and end times, each naming its target, its effect and its sound.
 
 ```
 plan(events, settings) -> [{ at, until, target, effect, tier, sound }]
 ```
 
-Everything that touches time reads that plan and nothing else:
+With a director, everything that touches time reads that plan and nothing else:
 
 - **Skip** jumps to the plan's end. **Fast-forward** scales it. **Replay** runs it again.
 - **Sound** fires from the same cue as the motion, so they can't drift apart.
@@ -24,7 +28,7 @@ The trap is the same duration written in three components. The moment two places
 - **Loudness tiers.** Each effect has a tier (small, medium, large) decided from the event's own kind, in one table. A scratch and a finishing blow never look the same, and nobody picks a size by taste per component.
 - **Timings in one table**, so a "quick effects" setting halves every duration in one place.
 - **The toolkit**, in the order a hit plays: wind-up (a short pull back), smear (a stretched in-between), impact frame (one flat, high-contrast frame), hit-stop (a few frames of freeze on contact), cut-in (a banner or portrait for the biggest moments). Use the top of the list often and the bottom rarely.
-- **Shake adds up and decays.** Keep a "trauma" value from 0 to 1 per target; a hit adds to it, time drains it, and the offset is trauma squared times seeded noise. Don't restart a fixed keyframe animation on every hit. Shake the card that was hit, not the screen.
+- **Shake adds up and decays.** Keep a "trauma" value from 0 to 1 per target; a hit adds to it, time drains it, and the offset is trauma squared times seeded noise. Don't restart a fixed keyframe animation on every hit. Shake the thing that was hit, not the screen.
 
 ## Rules every animation follows
 
@@ -41,7 +45,7 @@ The trap is the same duration written in three components. The moment two places
 - Animate only `transform` and `opacity`. Move a whole SVG as one element; never animate its insides every frame.
 - No SVG blur, turbulence or morphology filters where iOS Safari will run them. Cache finished art as bitmaps when it is drawn many times.
 - Set `will-change` only while an effect plays, then remove it.
-- Never re-render the view library on every animation frame. The director hands elements to the browser's animation engine and gets out of the way.
+- Never re-render the view library on every animation frame. Hand elements to the browser's animation engine and get out of the way.
 
 ## Sound and music as data
 
@@ -57,4 +61,4 @@ How a hit feels, whether the music is pleasant on a phone speaker, whether the t
 
 ## Worked example
 
-Doodle Defenders decides each effect's loudness from the event's kind in one function, halves every effect's time from one table for a "quick effects" setting, shakes the card and never the screen, and synthesises every sound and tune with Web Audio. It keeps one timing table rather than a full director; this skill recommends starting with the director.
+Doodle Defenders decides each effect's loudness from the event's kind in one function, halves every effect's time from one table for a "quick effects" setting, shakes the card and never the screen, and synthesises every sound and tune with Web Audio. It keeps one timing table and one tier function rather than a director, which meets the rule; a director is the recommended next step there, not a failing gate.

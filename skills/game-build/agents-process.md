@@ -15,7 +15,7 @@ Why so strict: in the worked example, five pull requests merged before their rev
 
 ## Device checks (phase 7)
 
-- **Script a real turn by touch** at a small phone, a large phone, a small tablet and a large tablet, in each orientation the game supports. Fail on: the page scrolls, a card is clipped, a control can't be reached or is under 44 px, text is under the minimum size, labels overlap.
+- **Script real play by touch** (a whole turn, in a turn-based game) at a small phone, a large phone, a small tablet and a large tablet, in each orientation the game supports. Fail on: the page scrolls where it shouldn't, a piece of the game is clipped, a control can't be reached or is under 44 px, text is under the minimum size, labels overlap.
 - **Look at the screenshots.** A suite that passed is "ran without error" until someone has read its screenshots.
 - **A run that didn't run is not a pass.** A port already in use, a browser the runner couldn't find, a suite that exited early: report it as *not run*, with the reason. Read the output, not the exit code.
 - **A flaky device run is not clean.** Repeat it on a quiet machine, or fix the flaky check first. Don't wave it through because "it's unrelated".
