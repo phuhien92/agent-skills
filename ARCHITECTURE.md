@@ -19,7 +19,7 @@ This pack does not build the factory. It ships the **blocks** a factory calls at
 |---|---|---|
 | Intent | `think-with-me`, `brain` | have |
 | Map, Slice | `slice-spec` | have; writes the spec that Build and Decide read, and sizes each slice and PR with `scripts/diff_size.py` |
-| Build | the harness's own workers | not ours |
+| Build | the harness's own workers; for a web game, `game-build` gives them the phase order and gates | workers not ours; `game-build` is a playbook that routes to the other blocks |
 | Verify | `codebase-rubric`, plus the "agents check before the human reviews" rule in `AGENTS.md` | have; a periodic scorecard, not a per-change gate |
 | Decide | `decision-checker` | have; first block that runs as a gate |
 | Learn | `brain` stores lessons | half: nothing feeds them back yet |
@@ -123,6 +123,14 @@ CI: `.github/workflows/validate.yml` runs the validator and the `codebase-rubric
 ## Decisions log
 
 Newest first. Each entry says what we decided, why, what we turned down, where it can fail, and when to revisit it.
+
+### 2026-11-29: `game-build`, a playbook that routes to the other blocks
+
+- **Decision:** a new skill, `game-build`, guides a web game through gated phases (settle, rules, balance, plan, look, screens, motion and sound, devices, review). `SKILL.md` holds the phases, gates and hand-offs; `architecture.md`, `balance.md`, `motion-and-feel.md` and `agents-process.md` load at their phases; `sources.md` cites where each rule comes from. It hands planning to `slice-spec`, art to `house-style-design`, references to `reference-originality`, the pre-PR check to `decision-checker` and health checks to `codebase-rubric`, and says nothing those skills already say.
+- **Why:** the owner approved the scope after a 30-day retrospective on one game. What worked there (rules apart from screens, a simulator before screens, mockups first, independent review) and what didn't (review after merge, twelve parallel agents, untrusted device checks) were spread across that game's own rules file and nowhere a second game could reuse.
+- **Turned down:** copying the game's rules file into the skill (its rules are its own; the skill keeps the shape and names the game only as a worked example); folding the game guidance into `slice-spec` or `house-style-design` (they stay general); scripts for a simulator or device suite (they depend on the game's stack; the skill states the gate, the project writes the check); a hook that blocks merging (one gate per task stays `decision-checker`, and the merge rule is the owner's to enforce).
+- **Where it can fail:** it is the first skill that mostly routes, so its value rests on the model keeping the order under pressure ("just build the screen"); only hand-graded evals check that. Every gate is prose: nothing verifies a simulator exists before a screen is built. Engine sizes and the language-model-bot figure in the reference files come from one research pass and were not re-measured. The motion guidance (one director) goes further than the worked example had built, so it is the least proven part.
+- **Revisit when:** a second game uses it, or a run skips a gate without saying so (then the gate table becomes a script).
 
 ### 2026-11-14: Say what was checked, in three groups
 

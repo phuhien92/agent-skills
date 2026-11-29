@@ -42,6 +42,10 @@ Read `skills/house-style-design/SKILL.md` and follow it. Make. Read the house st
 
 Read `skills/reference-originality/SKILL.md` and follow it. Translate. Use it unasked when the user shares another product's screenshots or a spec that mirrors one. Read the project's originality rule first; one keep/leave table and an original brief; flag the conflict once, not every turn.
 
+## When the user runs `/game-build`
+
+Read `skills/game-build/SKILL.md` and follow it. Build. Read the project's own rules first; they win. Keep the phase order and pass each gate before the next. One question per turn, with a recommended answer, only when intent is unclear. Route planning, art, references and review to `slice-spec`, `house-style-design`, `reference-originality`, `decision-checker` and `codebase-rubric`; don't redo their work. Load `architecture.md`, `balance.md`, `motion-and-feel.md` and `agents-process.md` only at their phases. Never merge.
+
 ## Agents check before the human reviews
 
 For build, review, or research work (including authoring skills here), have independent subagents do the front-loaded work first: drafting, verifying, and critiquing each other's output with fresh context. Hand the user the checked result plus a short ledger of the decisions made on their behalf, least-confident first (`/decision-checker` produces it; in Claude Code, hand that check to the `decision-checker` subagent so the author doesn't review itself). Ask before starting only when intent or scope is unclear.
