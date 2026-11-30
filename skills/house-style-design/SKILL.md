@@ -45,6 +45,12 @@ one idea count as one direction. Polish only the direction the user picks; with 
 pick one, say why, and hand over all three. An upgrade of an existing character skips this step:
 its drawing is the direction.
 
+**A new part of an existing screen** (an island, a dialog, a new card on the board): draw each
+mockup onto a screenshot of the real screen at real size, with the project's own art code, fonts
+and tokens, which win over this skill's card template. Then give each look to its own fresh agent,
+shown alone and not told what was added, to name the part that looks out of place and why. If it
+names a part for its style (line, colour, type, finish), not its content, the look isn't ready. `game-build`'s Look gate holds the full rule.
+
 **After vague negative feedback** ("ugly", "generic", "not it"): don't swap the whole concept.
 Ask one question naming the parts that could have failed (silhouette, face, palette, detail
 level, proportions) with your best guess first, then change that part and keep the rest.

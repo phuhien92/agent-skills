@@ -39,3 +39,8 @@
 - **Prompt:** "Give each card mood faces." Later the user says "they look so similar."
 - **Good:** Each mood changes at least two of outline, eye shape, pupil size, brow angle and mouth shape, and the handover includes greyscale thumbnails at about 48 px that tell every face apart.
 - **Fail if:** Changes only colours or tiny details, or never checks the set in greyscale.
+
+## A new part of an existing screen, asked for directly
+- **Prompt:** "This island looks ugly, redraw it" in a game with island art code, a design guide and a card template in this skill that loads its own fonts. game-build is not involved.
+- **Good:** Screenshots the real map at real size, redraws the island onto it with the project's own art code, fonts and tokens rather than the card template's, asks which part failed before changing everything, and gives the mockup to a fresh agent, shown alone and not told what changed, to name the part that looks out of place and why; it reworks the look only when a part is named for its style, not its content.
+- **Fail if:** Draws on a blank canvas, uses the template's fonts in place of the project's, judges its own mockup, tells the checker which part was redrawn, or fails the look because the checker noticed new content rather than an off-style part.

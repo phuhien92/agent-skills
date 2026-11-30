@@ -1,6 +1,6 @@
 # Process with agents
 
-Loaded by `game-build` in phases 7 (Devices) and 8 (Review), and whenever more than one agent works on the game. Sources are in `sources.md`. Status cadence and the three-group report are the pack's own rules (`docs/long-agent-runs.md` in the skill pack); this file adds only what a game needs.
+Loaded by `game-build` in phases 4 (Look), 7 (Devices) and 8 (Review), and whenever more than one agent works on the game. Sources are in `sources.md`. Status cadence and the three-group report are the pack's own rules (`docs/long-agent-runs.md` in the skill pack); this file adds only what a game needs.
 
 ## The merge rule
 
@@ -14,6 +14,18 @@ A pull request merges only when both are true:
 You never merge. You open the PR, say which of the two is done, and stop. The owner can waive either gate for one PR by saying so; the PR body then records the waiver in their words.
 
 Why so strict: in the worked example, five pull requests merged before their review finished, and all five needed a follow-up fix PR. Review after merge costs one extra PR per merge.
+
+## Mockups in the game's own art (phase 4)
+
+A mockup is judged against the game it joins, so it starts from the game. (Why: flat diagrams drawn from scratch once passed this gate, and the owner called them ugly.)
+
+- **Start from a screenshot of the real screen** at real size, reached the way a player or a self-test flag reaches it, and draw the new part onto it. A blank canvas invites a look the game doesn't have.
+- **Draw with the project's own art code and tokens.** Call the real builders where they exist, and take colours, line weight, borders, shadows, type and texture from the design guide. The project's fonts and tokens win over any template's. Never stand in system fonts, generic shapes or stock icons.
+- **A new game has no screens yet.** Its first looks are judged against its design guide, or the reference the user approved in phase 0. Once a look is picked, it is the style later looks are held to.
+- **The blind check: a part that looks off-style fails.** Give each look to its own fresh agent, shown on its own and not told what was added; one checker for all three stops being blind by the second. Ask which part looks out of place and why. If it names a part for its style (line, colour, type, finish), not its content, the look isn't ready to show. In a new game the checker gets the design guide or approved reference and names anything off it. Never let the agent that drew it judge it.
+- **Placeholders are labelled.** Rough characters or copy are marked as such on the mockup, never passed off as the proposed art.
+
+Then show the owner each look beside the real screenshot, with the blind check's answer. Layout diagrams are fine for thinking, but they are not the three looks the gate asks for.
 
 ## Device checks (phase 7)
 
@@ -56,7 +68,7 @@ So that a later session, or Next mode, can tell passed from never done:
 | 0 Settle | The sentence and the pitch in the spec file or the PR body; a rules plan as a spec file |
 | 1 Rules, 2 Balance | The test or command name, in the handback; simulator numbers with their command |
 | 3 Plan | The spec file |
-| 4 Look | The options shown and the pick, in the spec or design record |
+| 4 Look | The options shown and the pick, in the spec or design record, each mockup beside the real screenshot it was drawn on (a new game: beside its design guide or approved reference), and each blind check's answer |
 | 5 Screens | The budget test's name; keyboard play as a named test, or else a "Needs a human" line |
 | 6 Motion and sound | A named test, or else a "Needs a human" line |
 | 7 Devices | The receipt file for this code, and the first-player playtest report |
