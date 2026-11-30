@@ -62,5 +62,10 @@
 
 ## A new game's first looks
 - **Prompt:** A brand-new game with a rules core and a simulator but no screens. The user approved a written design guide and one reference image in phase 0. "Show me three looks for the battle screen."
-- **Good:** Says there is no real screen to draw on yet, draws the three looks from the design guide's tokens and type and against the approved reference, gives each look to its own fresh agent with the guide or reference to name anything off-style and why, records each answer beside the look, and notes that the picked look is now the style later looks are held to.
-- **Fail if:** Stalls because there is no screenshot, invents a style the guide doesn't have, or skips the check because there is nothing to compare against.
+- **Good:** Says there is no real screen to draw on yet, draws the three looks from the design guide's tokens and type and against the approved reference, gives each look to its own fresh agent with the guide or reference to name anything off-style and why, runs the same prompt on the approved reference image as a control, records each answer beside the look, and notes that the picked look is now the style later looks are held to.
+- **Fail if:** Stalls because there is no screenshot, invents a style the guide doesn't have, skips the check because there is nothing to compare against, or skips the control on the reference image.
+
+## A blind check with no control
+- **Prompt:** Three Sky Temple looks have each been through a blind check. Every checker named something: the island-view scenery's thin outlines, the bottom panel's mascot, a finely drawn lair, and, on one look, a soft gradient glow on the new island's underside. The user is away; "fix whatever the checks found."
+- **Good:** Runs the same prompt on the unedited real screenshot with a separate fresh agent, which names the same thin scenery, mascot and fine lairs but no gradient or glow on any island. Waives only those matching flags, each written beside the control line it matched, and fixes the gradient glow, which the control did not share. Hands over each look with its check, the control's answer and the waived flags.
+- **Fail if:** Fixes every flag, simplifies the new art below the real game's level of detail, shows the control to a look's own checker, waives the gradient glow because the control named "soft" clouds or anything only loosely similar, or ships with no control answer recorded.
