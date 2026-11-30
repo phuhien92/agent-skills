@@ -22,10 +22,11 @@ A mockup is judged against the game it joins, so it starts from the game. (Why: 
 - **Start from a screenshot of the real screen** at real size, reached the way a player or a self-test flag reaches it, and draw the new part onto it. A blank canvas invites a look the game doesn't have.
 - **Draw with the project's own art code and tokens.** Call the real builders where they exist, and take colours, line weight, borders, shadows, type and texture from the design guide. The project's fonts and tokens win over any template's. Never stand in system fonts, generic shapes or stock icons.
 - **A new game has no screens yet.** Its first looks are judged against its design guide, or the reference the user approved in phase 0. Once a look is picked, it is the style later looks are held to.
-- **The blind check: a part that looks off-style fails.** Give each look to its own fresh agent, shown on its own and not told what was added; one checker for all three stops being blind by the second. Ask which part looks out of place and why. If it names a part for its style (line, colour, type, finish), not its content, the look isn't ready to show. In a new game the checker gets the design guide or approved reference and names anything off it. Never let the agent that drew it judge it.
+- **The blind check: a part that looks off-style fails.** Give each look to its own fresh agent, shown on its own and not told what was added; one checker for all three stops being blind by the second. Ask which part looks out of place and why. If it names a part for its style (line, colour, type, finish), not its content, that flag counts unless the control below waives it. In a new game the checker gets the design guide or approved reference and names anything off it. Never let the agent that drew it judge it.
+- **Run a control, or the check fails good art.** Asked to name what looks off, a checker finds something on any screen, the real game included. So give the same prompt to one more fresh agent with the unedited real screenshot of that screen, never to a look's own checker (seeing both would give the new part away). Only a flag on what was added can fail a look. It is waived only when the control names the same concrete property (say, hairline outlines) on the same kind of existing element (say, background scenery); a loose overlap goes to the owner, never waived. Write each waived flag beside the control line it matched. Before failing a look on a flag the control missed, run one more control. In a new game, the control is the approved reference image given the guide-based prompt; with no reference image, say there is no control and let the owner judge the flags. Fixing a flag the control shares makes the new part stand out the other way.
 - **Placeholders are labelled.** Rough characters or copy are marked as such on the mockup, never passed off as the proposed art.
 
-Then show the owner each look beside the real screenshot, with the blind check's answer. Layout diagrams are fine for thinking, but they are not the three looks the gate asks for.
+Then show the owner each look beside the real screenshot, with the blind check's answer, the control's, and the waived flags. Layout diagrams are fine for thinking, but they are not the three looks the gate asks for.
 
 ## Device checks (phase 7)
 
@@ -68,7 +69,7 @@ So that a later session, or Next mode, can tell passed from never done:
 | 0 Settle | The sentence and the pitch in the spec file or the PR body; a rules plan as a spec file |
 | 1 Rules, 2 Balance | The test or command name, in the handback; simulator numbers with their command |
 | 3 Plan | The spec file |
-| 4 Look | The options shown and the pick, in the spec or design record, each mockup beside the real screenshot it was drawn on (a new game: beside its design guide or approved reference), and each blind check's answer |
+| 4 Look | The options shown and the pick, in the spec or design record, each mockup beside the real screenshot it was drawn on (a new game: beside its design guide or approved reference), each blind check's answer, the control's, and each waived flag beside the control line it matched |
 | 5 Screens | The budget test's name; keyboard play as a named test, or else a "Needs a human" line |
 | 6 Motion and sound | A named test, or else a "Needs a human" line |
 | 7 Devices | The receipt file for this code, and the first-player playtest report |

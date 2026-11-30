@@ -49,7 +49,10 @@ its drawing is the direction.
 mockup onto a screenshot of the real screen at real size, with the project's own art code, fonts
 and tokens, which win over this skill's card template. Then give each look to its own fresh agent,
 shown alone and not told what was added, to name the part that looks out of place and why. If it
-names a part for its style (line, colour, type, finish), not its content, the look isn't ready. `game-build`'s Look gate holds the full rule.
+names a part for its style (line, colour, type, finish), not its content, the look isn't ready. Give the same
+prompt to one more fresh agent with the unedited screenshot as a control. Only a flag on the new
+part counts, and it is waived only when the control names the same property on the same kind of
+existing element; a loose match goes to the user. `game-build`'s Look gate holds the full rule.
 
 **After vague negative feedback** ("ugly", "generic", "not it"): don't swap the whole concept.
 Ask one question naming the parts that could have failed (silhouette, face, palette, detail
