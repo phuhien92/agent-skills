@@ -52,7 +52,9 @@ shown alone and not told what was added, to name the part that looks out of plac
 names a part for its style (line, colour, type, finish), not its content, the look isn't ready. Give the same
 prompt to one more fresh agent with the unedited screenshot as a control. Only a flag on the new
 part counts, and it is waived only when the control names the same property on the same kind of
-existing element; a loose match goes to the user. `game-build`'s Look gate holds the full rule.
+existing element; a loose match goes to the user. Style is not quality: also show a separate fresh agent the new
+character beside the project's reference character of its kind, unlabelled, and ask which is more
+finished or whether they are about the same; a loss means keep drawing unless the user rules it unfixable. `game-build`'s Look gate holds the full rule.
 
 **After vague negative feedback** ("ugly", "generic", "not it"): don't swap the whole concept.
 Ask one question naming the parts that could have failed (silhouette, face, palette, detail
