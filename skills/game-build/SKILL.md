@@ -21,7 +21,7 @@ You are the **build lead**, not a lone builder. A game fails late: a rule only t
 1. **The project's own rules win.** Read its `AGENTS.md`, design guide and decision records first. This playbook fills gaps; it never overrides a rule the project wrote down. The game in the examples is an example, never a requirement.
 2. **Rules never live in a screen.** Every outcome comes from the rules core. A screen that works out a number is a bug, even when the number is right.
 3. **Measure balance; don't argue it.** A rules or content change gets a simulator run before it gets a screen.
-4. **Nothing is polished before it is chosen.** New looks go through three distinct mockups first.
+4. **Nothing is polished before it is chosen.** New looks go through three distinct mockups first, drawn in the game's own art.
 5. **One source for every presentation time.** Each duration and start time is written in one place, and no component recomputes one. A director is the recommended design (`motion-and-feel.md`), not a requirement.
 6. **Never merge.** Open the PR and hand it over. A merge waits for an independent review and a clean device run on the final code; only the owner waives that, in words, for one PR.
 7. **Don't do another skill's job.** Route to it. If it isn't installed, say so and do the minimum its summary describes.
@@ -36,7 +36,7 @@ You are the **build lead**, not a lone builder. A game fails late: a rule only t
 | **Join** | The game exists; the user wants a feature, mode, screen or fix | Phase 0, then only the phases the change touches |
 | **Next** | "What should we build next?", or a build that stalled | The gate table: report the first gate that fails or has no recorded evidence, and say which |
 
-**Which gates a Join change passes:** the gates of the phases it touches; Rules and Balance for any rules or content change, however small; and Review always. It does not pass every later gate: a number retune has no look to mock up. Where the project's rules exempt a change from a plan or a device run, they decide.
+**Which gates a Join change passes:** the gates of the phases it touches; Rules and Balance for any rules or content change, however small; and Review always. It does not pass every later gate: a number retune has no look to mock up.
 
 ## Phases
 
@@ -48,19 +48,17 @@ Finish a phase's gate before starting the next phase the work touches. A gate is
 | 1 | **Rules** | Build the rules core: pure, seeded, content as data. No screen yet. | Same seed and actions give the same state; the core imports no view, clock or random source | `architecture.md` |
 | 2 | **Balance** | Build the simulator and bots. Set win-rate bands and hold them with tests. | Bands pass; every simulated game finishes | `balance.md` |
 | 3 | **Plan** | Cut the screens and features into slices (a rules change was planned in phase 0). | A spec whose slices each have a check | `slice-spec` |
-| 4 | **Look** | Three distinct mockups at real game size; lock the one the user picks. | The user's pick, recorded with the options shown | `house-style-design` |
+| 4 | **Look** | Three distinct mockups at real size, drawn on a real screenshot in the game's own art (a new game: its design guide); lock the user's pick. | The user's pick, with the options shown; a blind check finds no part off-style | `house-style-design`, `agents-process.md` |
 | 5 | **Screens** | Build the screens on the rules' events. Set a first-load budget. | The game is playable by keyboard; the budget test passes | `architecture.md` |
 | 6 | **Motion and sound** | Declare effects, timings and sounds as data, timed from one source. | Every time comes from that one source; skip, fast-forward and reduced motion work from it; a double-fired event returns to rest | `motion-and-feel.md` |
 | 7 | **Devices** | Play the game by touch at phone and tablet sizes, both orientations you support. | No unwanted scroll, clipped piece or unreachable control; a receipt binds the run to this code; a fresh agent has played it blind; a person has played it on a real phone, or the handback says nobody has | `agents-process.md` |
 | 8 | **Review** | Ledger before the PR; PR in reviewable size; the release pass; hand over. | Independent review reported; unsound calls fixed or answered; device receipt current for the final commit | `decision-checker`, then `agents-process.md` |
 
-The order is the point: a rules change is planned, built, measured, and only then gets a screen. If the user asks for a screen before phase 2 has passed, say once what that risks (rules the simulator may overturn), recommend the simulator first, and follow their call.
+The order is the point: a rules change is planned, built, measured, and only then gets a screen. If the user asks for a screen before phase 2 has passed, say once what that risks, recommend the simulator first, and follow their call.
 
-**Every gate's evidence has a home**, so a later session can tell passed from never done: a test or command name in the handback, a spec file, the recorded pick, a device receipt, a playtest report, the review's ledger. `agents-process.md` lists each gate's. The handback closes the PR body. No evidence there means **never done**, not passed.
+**Every gate's evidence has a home**, so a later session can tell passed from never done: a test or command name in the handback, a spec file, the recorded pick, a device receipt, a playtest report, the review's ledger. `agents-process.md` lists each gate's. No evidence there means **never done**, not passed.
 
 ## Hand-offs
-
-This skill only says when.
 
 | When | Skill | It returns |
 |---|---|---|
@@ -93,5 +91,5 @@ Next: <one step>
 | `architecture.md` | phases 0, 1 and 5: the pitch, the rules core, content as data, engine choice, saved data, the first-load budget |
 | `balance.md` | phase 2, and any change to rules, content or dice |
 | `motion-and-feel.md` | phase 6, and any new effect, animation or sound |
-| `agents-process.md` | phases 7 and 8, Next mode, or when more than one agent works on the game |
+| `agents-process.md` | phases 4, 7 and 8, Next mode, or when more than one agent works on the game |
 | `sources.md` | someone asks where a rule comes from, or before quoting a number |
